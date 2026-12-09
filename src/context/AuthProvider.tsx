@@ -27,18 +27,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   setUser(data.user);
 }
 
-  async function signup(email: string, password: string) {
+ async function signup(name: string, avatar: string, email: string, password: string) {
+  const data = await apiFetch(`/signup`, {
+    method: "POST",
+    body: JSON.stringify({ name, avatar, email, password }),
+  });
 
-    const data = await apiFetch(`/signup`, {
-      method: "POST",
-      body: JSON.stringify({ email, password }),
-    });
-
-    localStorage.setItem("token", data.token);
-    setToken(data.token);
-    setUser(data.user);
-
-  }
+  localStorage.setItem("token", data.token);
+  setToken(data.token);
+  setUser(data.user);
+}
   function logout() {
     localStorage.removeItem("token");
     setToken(null);
