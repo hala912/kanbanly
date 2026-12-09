@@ -128,7 +128,7 @@ router.get("/boards/:boardId/members", verifyToken, async (req, res) => {
     }
 
     const result = await pool.query(
-      `SELECT u.id, u.email, bm.role
+      `SELECT u.id,u.name, u.avatar, u.email, bm.role
        FROM board_members bm
        JOIN users u ON u.id = bm.user_id
        WHERE bm.board_id = $1`,

@@ -5,7 +5,7 @@ const jwt = require("jsonwebtoken");
 const pool = require("../db");
 
 router.post("/signup", async (req, res) => {
-  const { email, password } = req.body || {};
+  const { name, avatar, email, password } = req.body || {};
 
   if (!email || !password) {
     return res.status(400).json({ error: "Email and password are required" });
@@ -15,11 +15,12 @@ router.post("/signup", async (req, res) => {
     return res.status(400).json({ error: "Password must be at least 6 characters" });
   }
 */
+
   try {
     const passwordHash = await bcrypt.hash(password, 10);
     const result = await pool.query(
-      "INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING id, email, created_at",
-      [email.trim().toLowerCase(), passwordHash],
+      "INSERT INTO users (name, avatar, email, password_hash) VALUES ($1, $2, $3, $4) RETURNING id,name, email,avatar, created_at",
+      [name, avatar, email.trim().toLowerCase(), passwordHash],
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
@@ -69,7 +70,7 @@ router.post("/login", async (req, res) => {
     });
     res.json({
       token,
-      user: { id: user.id, email: user.email, created_at: user.created_at },
+      user: { id: user.id, name: user.name, avatar: user.avatar, email: user.email, created_at: user.created_at },
     });
   } catch (err) {
     console.error("LOGIN ERROR:", err);
