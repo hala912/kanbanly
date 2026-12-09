@@ -28,7 +28,6 @@ export const useSocket = (boardIdNumber: number | undefined , username: string |
 
 
       socket.on("connect", () => {
-        console.log("Connected to socket server");
         socket.emit("joinRoom", {
           boardId: boardIdNumber,
           username : username

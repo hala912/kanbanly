@@ -20,7 +20,6 @@ export const EachBoardPage = () => {
   const deleteColumnMutation = useDeleteColumns(boardIdNumber);
   const deleteBoardMutation = useDeleteBoard(boardIdNumber);
   const online = useSocket(boardIdNumber, user?.user?.email); // Use the custom hook to establish a socket connection
-  console.log("Online members:", online); // Log the online members to the console
 
   //to add the board name to the page, we can use the useGetBoard hook to get the board name by id and display it in the page
   const boards = useGetBoards();
@@ -35,7 +34,6 @@ export const EachBoardPage = () => {
 
   const handledeleteBoard = () => {
     deleteBoardMutation.mutate();
-    console.log(`Delete board with ID: ${boardIdNumber}`);
     //navigate("/boards"); // Navigate to the boards page after successful deletion
   };
 

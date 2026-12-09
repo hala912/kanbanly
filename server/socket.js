@@ -20,14 +20,12 @@ function setupSocket(io) {
       }
       boardlist[roomName].set(socket.id, { socketId: socket.id, username: username });
 
-     console.log(`User ${username} joined room ${roomName}`);
       io.to(roomName).emit("listupdate", getBoardList(roomName));
     });
 
     socket.on("disconnect", () => {
       for (const roomName in boardlist) {
         if (boardlist[roomName].has(socket.id)) {
-          console.log(`User disconnected: ${socket.id}`);
           boardlist[roomName].delete(socket.id);
 
           io.to(roomName).emit("listupdate", getBoardList(roomName));

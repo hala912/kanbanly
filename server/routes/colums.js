@@ -138,6 +138,7 @@ router.patch("/boards/:boardId/columns/:columnId", verifyToken, async (req, res)
     return res.status(500).json({ error: "Internal server error" });
   }
 })
+
 router.patch("/boards/:boardId/columns/:columnId/reorder", verifyToken, async (req, res) => {
   const { boardId, columnId } = req.params;
   const { newPosition } = req.body;
